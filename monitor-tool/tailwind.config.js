@@ -1,0 +1,56 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['"Oxanium"', 'cursive'],
+        body:    ['"IBM Plex Sans"', 'sans-serif'],
+        mono:    ['"IBM Plex Mono"', 'monospace'],
+      },
+      colors: {
+        bg:    '#060810',
+        panel: '#0b0f1a',
+        edge:  '#111827',
+        line:  '#1a2235',
+        cyan:  { DEFAULT: '#00f5ff', dim: '#00c4cc', dark: '#003d42' },
+        lime:  { DEFAULT: '#aaff00', dim: '#88cc00', dark: '#2a3300' },
+        red:   { DEFAULT: '#ff3355', dim: '#cc2244', dark: '#330011' },
+        amber: { DEFAULT: '#ffaa00', dim: '#cc8800', dark: '#332200' },
+        blue:  { DEFAULT: '#4488ff', dim: '#2255cc', dark: '#001133' },
+        muted: '#4a5568',
+        soft:  '#718096',
+        text:  '#c8d4e8',
+      },
+      boxShadow: {
+        'cyan':  '0 0 20px rgba(0,245,255,0.15), 0 0 40px rgba(0,245,255,0.05)',
+        'lime':  '0 0 20px rgba(170,255,0,0.15), 0 0 40px rgba(170,255,0,0.05)',
+        'red':   '0 0 20px rgba(255,51,85,0.15)',
+        'amber': '0 0 20px rgba(255,170,0,0.15)',
+        'inner-cyan': 'inset 0 0 30px rgba(0,245,255,0.05)',
+      },
+      animation: {
+        'pulse-cyan':  'pulseCyan 2s ease-in-out infinite',
+        'pulse-red':   'pulseRed 1.5s ease-in-out infinite',
+        'pulse-lime':  'pulseLime 2s ease-in-out infinite',
+        'scan':        'scan 3s linear infinite',
+        'flicker':     'flicker 4s step-end infinite',
+        'slide-in':    'slideIn 0.4s ease both',
+        'fade-up':     'fadeUp 0.5s ease both',
+        'blink':       'blink 1s step-end infinite',
+        'spin-slow':   'spin 8s linear infinite',
+      },
+      keyframes: {
+        pulseCyan:  { '0%,100%': { opacity: 1 }, '50%': { opacity: 0.5 } },
+        pulseRed:   { '0%,100%': { opacity: 1, boxShadow: '0 0 8px #ff3355' }, '50%': { opacity: 0.7, boxShadow: '0 0 20px #ff3355' } },
+        pulseLime:  { '0%,100%': { opacity: 1 }, '50%': { opacity: 0.6 } },
+        scan:       { '0%': { transform: 'translateY(-100%)' }, '100%': { transform: 'translateY(100vh)' } },
+        flicker:    { '0%,100%': { opacity: 1 }, '92%': { opacity: 1 }, '93%': { opacity: 0.8 }, '94%': { opacity: 1 }, '96%': { opacity: 0.9 } },
+        slideIn:    { from: { opacity: 0, transform: 'translateX(-16px)' }, to: { opacity: 1, transform: 'translateX(0)' } },
+        fadeUp:     { from: { opacity: 0, transform: 'translateY(20px)' }, to: { opacity: 1, transform: 'translateY(0)' } },
+        blink:      { '0%,100%': { opacity: 1 }, '50%': { opacity: 0 } },
+      },
+    },
+  },
+  plugins: [],
+}
